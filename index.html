@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> To my little Hsuuuuuu😿 </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    h1 { color: #ff3366; font-size: 40px; }
+    #typing { font-size: 20px; color: #333; margin: 20px 0; min-height: 50px; }
+    .btn {
+      margin: 10px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .yes { background: #ff6f61; color: white; }
+    .yes:hover { background: #ff3d3d; }
+    .no { background: #444; color: white; position: absolute; }
+    .slideshow { margin-top: 20px; width: 250px; height: 250px; border-radius: 20px; overflow: hidden; box-shadow: 0px 5px 20px rgba(0,0,0,0.3); }
+    .slideshow img { width: 100%; height: 100%; object-fit: cover; }
+    .heart { position: absolute; bottom: -20px; color: #ff4d6d; animation: floatUp 6s linear infinite; opacity: 0.7; }
+    @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 0.7; } 100% { transform: translateY(-100vh) scale(1.5); opacity: 0; } }
+    canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+  </style>
+</head>
+<body>
+  <h1> Hiii </h1>
+  <div id="typing"></div>
+
+  <div class="slideshow">
+    <img id="slide" src="https://placekitten.com/300/300" alt="photo">
+  </div>
+
+  <div style="margin-top:20px; position:relative;">
+    <button class="btn yes" onclick="startFireworks()">oky then😌💕</button>
+    <button class="btn no" onmouseover="moveButton(this)">NOO😢</button>
+  </div>
+
+  <canvas id="canvas"></canvas>
+
+  <script>
+    // Typing effect
+    const text = "kyanw nouk khr kya br mha ma shol tot pr wuu byr, nw, cx pho kgg tk mama hsu, forgive py ml ma lr:(";
+    let i = 0;
+    function type() { if(i < text.length) { document.getElementById("typing").innerHTML += text.charAt(i); i++; setTimeout(type, 50); } }
+    type();
+
+    // Slideshow
+    const images = ["https://placekitten.com/300/300","https://placekitten.com/301/301","https://placekitten.com/302/302"];
+    let index = 0;
+    setInterval(()=>{ index = (index+1)%images.length; document.getElementById("slide").src = images[index]; },2000);
+
+    // No button moves
+    function moveButton(btn){ btn.style.left = Math.random()*200+"px"; btn.style.top = Math.random()*100+"px"; }
+
+    // Floating hearts
+    function createHeart(){ const heart = document.createElement("div"); heart.className="heart"; heart.innerHTML="🥺"; heart.style.left=Math.random()*100+"vw"; heart.style.fontSize=Math.random()*20+15+"px"; heart.style.animationDuration=(Math.random()*3+3)+"s"; document.body.appendChild(heart); setTimeout(()=>heart.remove(),6000); }
+    setInterval(createHeart,500);
+
+    // Fireworks
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+
+    const fireworksArr = [];
+    const particlesArr = [];
+
+    class Firework {
+      constructor(x,y){ this.x=x; this.y=y; this.targetY=Math.random()*canvas.height/2; this.speed=5; this.particles=[]; }
+      update(){ this.y-=this.speed; if(this.y <= this.targetY){ this.explode(); return true; } return false; }
+      explode(){ for(let i=0;i<30;i++){ particlesArr.push(new Particle(this.x,this.y)); } }
+      draw(){ ctx.beginPath(); ctx.arc(this.x,this.y,3,'black'); ctx.fillStyle="white"; ctx.fill(); }
+    }
+
+    class Particle{
+      constructor(x,y){ this.x=x; this.y=y; this.vx=(Math.random()-0.5)*5; this.vy=(Math.random()-0.5)*5; this.alpha=1; this.color=`hsl(${Math.random()*360},100%,70%)`; }
+      update(){ this.x+=this.vx; this.y+=this.vy; this.alpha-=0.02; return this.alpha<=0; }
+      draw(){ ctx.globalAlpha=this.alpha; ctx.fillStyle=this.color; ctx.beginPath(); ctx.arc(this.x,this.y,3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
+    }
+
+    function animate(){
+      ctx.fillStyle="rgba(0,0,0,0.1)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      fireworksArr.forEach((fw,i)=>{ if(fw.update()){ fireworksArr.splice(i,1); } fw.draw(); });
+      particlesArr.forEach((p,i)=>{ if(p.update()){ particlesArr.splice(i,1); } p.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    function startFireworks(){
+      for(let i=0;i<5;i++){
+        fireworksArr.push(new Firework(Math.random()*canvas.width,canvas.height));
+      }
+      setTimeout(()=>{ alert("yayyyyy! u da bestttt, ilysm!"); },1000);
+    }
+  </script>
+</body>
+</html>
